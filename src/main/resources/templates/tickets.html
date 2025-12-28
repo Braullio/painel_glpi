@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Painel GLPI</title>
+    <meta charset="UTF-8"/>
+    <link rel="stylesheet" th:href="@{/css/painel-glpi.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div th:replace="fragments/header :: pageHeader(
+        'Painel de Chamados GLPI',
+        'Visão atual dos chamados sincronizados com o GLPI'
+    )"></div>
+
+    <!-- Filter -->
+    <div th:replace="fragments/ticket-filter
+        :: ticketFilter(${statusSelecionado}, ${ticketsPage.totalElements})">
+    </div>
+
+    <!-- Table -->
+    <div th:replace="fragments/ticket-table
+        :: ticketTable(${tickets}, ${ticketsPage}, ${statusSelecionado})">
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="ticketTable(tickets, ticketsPage, statusSelecionado)">
+    <div class="card">
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID GLPI</th>
+                <th>Título</th>
+                <th>Status</th>
+                <th>Prioridade</th>
+                <th>Responsável</th>
+                <th>Aberto em</th>
+                <th>Tempo aberto</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <th:block th:if="${not #lists.isEmpty(tickets)}">
+                <tr th:each="ticket : ${tickets}">
+                    <td th:text="${ticket.ticketId}"></td>
+                    <td th:text="${ticket.titulo}"></td>
+
+                    <td>
+                        <span class="badge"
+                              th:text="${ticket.status}"
+                              th:classappend="${ticket.status.name() == 'CLOSED'} ? 'badge-closed' : 'badge-open'">
+                        </span>
+                    </td>
+
+                    <td th:text="${ticket.prioridade}"></td>
+                    <td th:text="${ticket.responsavel}"></td>
+
+                    <td th:text="${#temporals.format(ticket.dataAbertura, 'dd/MM/yyyy HH:mm')}"></td>
+
+                    <td>
+                        <span class="badge"
+                              th:text="${ticket.tempoAbertoEmMinutos}"
+                              th:classappend="${ticket.status.name() == 'CLOSED'} ? 'badge-closed' : 'badge-open'">
+                        </span>
+                    </td>
+                </tr>
+            </th:block>
+
+            <th:block th:if="${#lists.isEmpty(tickets)}">
+                <tr class="no-data-row">
+                    <td colspan="7">
+                        <div class="empty">
+                            Nenhum chamado encontrado
+                        </div>
+                    </td>
+                </tr>
+            </th:block>
+            </tbody>
+        </table>
+
+        <!-- PAGINAÇÃO -->
+        <div class="pagination-wrapper" th:if="${ticketsPage.totalPages > 1}">
+
+            <div class="pagination-info">
+                Página <strong th:text="${ticketsPage.number + 1}"></strong>
+                de <strong th:text="${ticketsPage.totalPages}"></strong>
+            </div>
+
+            <div class="pagination">
+
+                <!-- Anterior -->
+                <a class="nav"
+                   th:classappend="${!ticketsPage.hasPrevious()} ? 'disabled'"
+                   th:href="${ticketsPage.hasPrevious()} ?
+               @{/tickets(page=${ticketsPage.number - 1}, status=${statusSelecionado})} : '#'">
+                    ←
+                </a>
+
+                <!-- Páginas -->
+                <th:block
+                        th:with="
+                start=${T(java.lang.Math).max(0, ticketsPage.number - 2)},
+                end=${T(java.lang.Math).min(ticketsPage.totalPages - 1, ticketsPage.number + 2)}
+            ">
+
+                    <a th:each="i : ${#numbers.sequence(start, end)}"
+                       th:href="@{/tickets(page=${i}, status=${statusSelecionado})}"
+                       th:text="${i + 1}"
+                       th:classappend="${i == ticketsPage.number} ? 'active'">
+                    </a>
+
+                </th:block>
+
+                <!-- Próxima -->
+                <a class="nav"
+                   th:classappend="${!ticketsPage.hasNext()} ? 'disabled'"
+                   th:href="${ticketsPage.hasNext()} ?
+               @{/tickets(page=${ticketsPage.number + 1}, status=${statusSelecionado})} : '#'">
+                    →
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

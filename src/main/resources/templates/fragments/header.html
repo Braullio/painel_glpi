@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="pageHeader(title, subtitle)">
+    <div class="header">
+        <h1 th:text="${title}">Título padrão</h1>
+        <p th:text="${subtitle}">Subtítulo padrão</p>
+    </div>
+</div>
+
+</body>
+</html>

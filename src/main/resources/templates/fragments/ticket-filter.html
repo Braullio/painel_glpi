@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="ticketFilter(statusSelecionado, total)">
+    <div class="card">
+
+        <form method="get" action="/tickets" class="filter">
+            <label>Status:</label>
+
+            <select name="status">
+                <option value="">Todos</option>
+                <option th:each="s : ${T(io.github.braullio.painelglpi.enums.GlpiTicketStatus).values()}"
+                        th:value="${s}"
+                        th:text="${s}"
+                        th:selected="${s == statusSelecionado}">
+                </option>
+            </select>
+
+            <!-- sempre volta para a primeira página -->
+            <input type="hidden" name="page" value="0"/>
+
+            <button type="submit">Filtrar</button>
+        </form>
+
+        <div class="footer-info"
+             th:text="${total} + ' chamado(s) encontrado(s)'">
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
